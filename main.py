@@ -13,6 +13,11 @@ LINE = (
     "\u2014 and let that small done thing be your first proof."
 )
 
+# The competition's gate: /output/entry.txt must hold 1-120 UTF-8
+# characters. Check before writing so a future edit to LINE can never
+# silently break the gate.
+assert 1 <= len(LINE) <= 120, "advice line outside the 1-120 character gate"
+
 
 def main() -> None:
     os.makedirs("/output", exist_ok=True)
